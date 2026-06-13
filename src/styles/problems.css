@@ -1,0 +1,280 @@
+/* ===================================================================
+   DSLearn — Problems Page Styles
+   Shared across hub page and individual tier pages
+   =================================================================== */
+
+/* ===== TIER NAVIGATION ===== */
+.tier-nav-wrapper {
+  position: sticky;
+  top: 64px;
+  z-index: 100;
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.tier-btn, .tier-link {
+  padding: 0.35rem 0.9rem;
+  border: 2px solid;
+  border-radius: 20px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+  text-decoration: none !important;
+  display: inline-block;
+}
+.tier-btn:hover, .tier-link:hover { transform: scale(1.08); filter: brightness(1.2); }
+.tier-link.current {
+  transform: scale(1.08);
+}
+
+/* ===== TIER HUB CARDS ===== */
+.tier-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.tier-hub-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s;
+  text-decoration: none !important;
+  color: inherit !important;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.tier-hub-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.4);
+}
+.tier-hub-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.tier-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+  flex-shrink: 0;
+}
+.tier-hub-card-header h3 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.tier-hub-card-header .tier-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.tier-hub-problems {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+.tier-hub-problems li {
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tier-hub-problems li:last-child { border-bottom: none; }
+.tier-hub-problems .prob-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; flex-shrink: 0;
+}
+.tier-hub-card-footer {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===== TIER SECTIONS ===== */
+.tier-section { margin-bottom: 2.5rem; }
+.tier-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid;
+}
+.tier-section-header h3 { margin: 0; font-size: 1.4rem; font-weight: 800; }
+.tier-badge-lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* ===== PROBLEM CARDS ===== */
+.problem-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.problem-card:hover { border-color: rgba(255,255,255,0.15); }
+.problem-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.problem-card-header:hover { background: rgba(255,255,255,0.02); }
+.problem-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.78rem; flex-shrink: 0;
+}
+.problem-title { font-weight: 600; font-size: 0.95rem; flex: 1; color: var(--text-primary); }
+.problem-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.tag-pill {
+  padding: 0.12rem 0.55rem; border-radius: 12px; font-size: 0.68rem;
+  background: rgba(255,255,255,0.05); color: var(--text-muted);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.expand-icon { font-size: 0.65rem; transition: transform 0.2s; color: var(--text-muted); }
+.problem-card.expanded .expand-icon { transform: rotate(90deg); }
+.problem-card-body { display: none; padding: 0 1.15rem 1.15rem; }
+.problem-card.expanded .problem-card-body { display: block; border-top: 1px solid var(--border); }
+
+/* ===== TABS ===== */
+.problem-tabs {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin: 0 -1.15rem 1rem; padding: 0 1.15rem;
+  overflow-x: auto;
+}
+.problem-tab {
+  padding: 0.55rem 1rem; font-size: 0.82rem; font-weight: 600;
+  color: var(--text-muted); cursor: pointer;
+  border: none; border-bottom: 2px solid transparent;
+  transition: all 0.2s; background: none; white-space: nowrap;
+}
+.problem-tab:hover { color: var(--text-secondary); }
+.problem-tab.active { color: var(--emerald-light); border-bottom-color: var(--emerald); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ===== PROBLEM CONTENT ===== */
+.problem-desc { color: var(--text-secondary); line-height: 1.75; font-size: 0.92rem; }
+.example-block {
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.85rem 1rem; margin: 0.75rem 0;
+  font-size: 0.88rem; line-height: 1.6;
+}
+.example-block strong { color: var(--text-primary); }
+.example-io {
+  font-family: 'Cascadia Code','Fira Code',monospace;
+  color: var(--emerald-light); font-size: 0.85rem;
+}
+.approach-content { color: var(--text-secondary); line-height: 1.75; font-size: 0.92rem; }
+.approach-content h4 { color: var(--text-primary); margin-top: 1rem; font-size: 1rem; }
+.approach-content ol, .approach-content ul { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+.approach-content li { margin-bottom: 0.3rem; }
+.complexity-info {
+  display: flex; gap: 1.5rem; margin-top: 1rem; padding: 0.65rem 0.85rem;
+  background: var(--bg-surface); border-radius: 8px; border: 1px solid var(--border);
+}
+.complexity-info span { font-size: 0.85rem; color: var(--text-secondary); }
+.complexity-info strong { color: var(--emerald-light); margin-right: 0.25rem; }
+
+/* ===== SANDBOX ===== */
+.sandbox-wrapper { margin-top: 0.25rem; }
+.sandbox-editor {
+  width: 100%;
+  min-height: 480px;
+  padding: 1.15rem 1.25rem;
+  background: #0d0d1a;
+  color: #e8e8f0;
+  border: 1px solid var(--border);
+  border-radius: 8px 8px 0 0;
+  font-family: 'Cascadia Code','Fira Code','Consolas',monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  resize: vertical;
+  tab-size: 2;
+  outline: none;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+.sandbox-editor:focus { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(46,204,113,0.15); }
+.sandbox-controls {
+  display: flex; gap: 0.4rem; padding: 0.45rem 0.6rem;
+  background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-top: none;
+}
+.sandbox-output {
+  min-height: 80px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 0.85rem 1rem;
+  background: #0a0a15;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  font-family: 'Cascadia Code','Fira Code',monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+.output-pass { color: #81c784; }
+.output-fail { color: #ff7043; }
+.output-error { color: #ff5252; }
+.sandbox-hint {
+  font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem;
+  font-style: italic;
+}
+
+/* ===== TIER PAGE NAV ===== */
+.tier-page-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .problem-card-header { flex-wrap: wrap; }
+  .problem-tags { width: 100%; margin-top: 0.4rem; }
+  .tier-nav-wrapper { padding: 0.5rem 0.75rem; gap: 0.3rem; }
+  .tier-btn, .tier-link { padding: 0.3rem 0.7rem; font-size: 0.75rem; }
+  .sandbox-editor { min-height: 160px; font-size: 0.78rem; }
+  .problem-tabs { gap: 0; }
+  .problem-tab { padding: 0.5rem 0.75rem; font-size: 0.78rem; }
+  .complexity-info { flex-direction: column; gap: 0.5rem; }
+  .tier-hub-grid { grid-template-columns: 1fr; }
+}
